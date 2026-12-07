@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>grafana/flint#v0.22.14",
+    "github>grafana/flint#v0.22.15",
     "config:best-practices",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
@@ -14,7 +14,7 @@
     {
       "groupName": "all patch versions",
       "matchUpdateTypes": ["patch"],
-      "schedule": ["before 8am every weekday"]
+      "schedule": ["before 8am on Monday"]
     },
     {
       "matchUpdateTypes": ["minor", "major"],

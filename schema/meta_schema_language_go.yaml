@@ -201,7 +201,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: Resource
     status: unknown
-    propertyOverrides: []
+    propertyOverrides:
+      - property: attribute_filter
+        status: not_implemented
   - type: Sampler
     status: supported
     propertyOverrides:
@@ -259,7 +261,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: ViewStream
     status: unknown
-    propertyOverrides: []
+    propertyOverrides:
+      - property: enabled/development
+        status: not_implemented
   - type: ExperimentalCodeInstrumentation
     status: not_implemented
     propertyOverrides: []
