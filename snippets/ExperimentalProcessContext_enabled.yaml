@@ -1,0 +1,7 @@
+file_format: "1.2"
+
+process_context/development:
+  # SNIPPET_START
+  # Enable Process Context Sharing publication.
+  # Equivalent to OTEL_EXPERIMENTAL_PROCESS_CONTEXT_ENABLED=true.
+  enabled: true

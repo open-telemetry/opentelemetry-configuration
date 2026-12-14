@@ -133,6 +133,8 @@ typeSupportStatuses:
     propertyOverrides:
       - property: log_level
         status: not_implemented
+      - property: process_context/development
+        status: unknown
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:
@@ -373,6 +375,9 @@ typeSupportStatuses:
         status: not_implemented
   - type: ExperimentalProbabilitySampler
     status: supported
+    propertyOverrides: []
+  - type: ExperimentalProcessContext
+    status: unknown
     propertyOverrides: []
   - type: ExperimentalProcessResourceDetector
     status: supported

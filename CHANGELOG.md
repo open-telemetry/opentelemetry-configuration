@@ -53,6 +53,8 @@
   </details>
 * Add `enabled/development` property to `ViewStream`
   ([#724](https://github.com/open-telemetry/opentelemetry-configuration/pull/724))
+* Add experimental `process_context/development` property to `OpenTelemetryConfiguration`
+  ([#827](https://github.com/open-telemetry/opentelemetry-configuration/pull/827))
 
 ## v1.2.0 - 2026-09-11
 
