@@ -125,3 +125,5 @@ logger_provider:
 instrumentation/development:
   general:
     stability_opt_in_list: ${OTEL_SEMCONV_STABILITY_OPT_IN}
+process_context/development:
+  enabled: ${OTEL_EXPERIMENTAL_PROCESS_CONTEXT_ENABLED:-false}
