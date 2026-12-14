@@ -118,7 +118,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: OpenTelemetryConfiguration
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: process_context/development
+        status: unknown
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:
@@ -325,6 +327,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: ExperimentalProbabilitySampler
     status: ignored
+    propertyOverrides: []
+  - type: ExperimentalProcessContext
+    status: unknown
     propertyOverrides: []
   - type: ExperimentalProcessResourceDetector
     status: supported

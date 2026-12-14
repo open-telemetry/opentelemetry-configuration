@@ -55,6 +55,12 @@ properties:
     description: |
       Configure instrumentation.
     defaultBehavior: instrumentation defaults are used
+  process_context/development:
+    $ref: "#/$defs/ExperimentalProcessContext"
+    description: |
+      Configure Process Context Sharing.
+      See https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/context-sharing/process-context.md for details.
+    defaultBehavior: process context sharing is disabled
   distribution:
     $ref: "#/$defs/Distribution"
     description: |
@@ -111,6 +117,18 @@ $defs:
     $ref: resource.yaml
   ExperimentalInstrumentation:
     $ref: instrumentation.yaml
+  ExperimentalProcessContext:
+    type: object
+    additionalProperties: false
+    properties:
+      enabled:
+        type:
+          - boolean
+          - "null"
+        description: |
+          Configure if Process Context Sharing is enabled or not.
+          Where publication is unsupported (e.g. non-Linux), this is a no-op.
+        defaultBehavior: false is used
   Distribution:
     type: object
     additionalProperties:

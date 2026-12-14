@@ -360,6 +360,9 @@ typeSupportStatuses:
   - type: ExperimentalProbabilitySampler
     status: not_implemented
     propertyOverrides: []
+  - type: ExperimentalProcessContext
+    status: unknown
+    propertyOverrides: []
   - type: ExperimentalProcessResourceDetector
     status: supported
     propertyOverrides: []
