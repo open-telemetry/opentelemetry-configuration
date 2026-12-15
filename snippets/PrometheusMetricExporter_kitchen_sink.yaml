@@ -4,7 +4,7 @@ meter_provider:
   readers:
     - pull:
         exporter:
-          prometheus/development:
+          prometheus:
             # SNIPPET_START
             host: localhost
             port: 9464

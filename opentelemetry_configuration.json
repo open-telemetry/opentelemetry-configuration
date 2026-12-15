@@ -1135,51 +1135,6 @@
       ],
       "additionalProperties": false
     },
-    "ExperimentalPrometheusMetricExporter": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "host": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Configure host.\nIf omitted or null, localhost is used.\n"
-        },
-        "port": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Configure port.\nIf omitted or null, 9464 is used.\n"
-        },
-        "scope_info_enabled": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Configure Prometheus Exporter to produce metrics with scope labels.\nIf omitted or null, true is used.\n"
-        },
-        "target_info_enabled/development": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Configure Prometheus Exporter to produce metrics with a target info metric for the resource.\nIf omitted or null, true is used.\n"
-        },
-        "resource_constant_labels": {
-          "$ref": "#/$defs/IncludeExclude",
-          "description": "Configure Prometheus Exporter to add resource attributes as metrics attributes, where the resource attribute keys match the patterns.\nIf omitted, no resource attributes are added.\n"
-        },
-        "translation_strategy": {
-          "$ref": "#/$defs/ExperimentalPrometheusTranslationStrategy",
-          "description": "Configure how metric names are translated to Prometheus metric names.\nValues include:\n* no_translation/development: Special character escaping is disabled. Type and unit suffixes are disabled. Metric names are unaltered.\n* no_utf8_escaping_with_suffixes/development: Special character escaping is disabled. Type and unit suffixes are enabled.\n* underscore_escaping_with_suffixes: Special character escaping is enabled. Type and unit suffixes are enabled.\n* underscore_escaping_without_suffixes/development: Special character escaping is enabled. Type and unit suffixes are disabled. This represents classic Prometheus metric name compatibility.\nIf omitted, underscore_escaping_with_suffixes is used.\n"
-        }
-      }
-    },
     "ExperimentalPrometheusTranslationStrategy": {
       "type": [
         "string",
@@ -2140,6 +2095,51 @@
         "exporter"
       ]
     },
+    "PrometheusMetricExporter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Configure host.\nIf omitted or null, localhost is used.\n"
+        },
+        "port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Configure port.\nIf omitted or null, 9464 is used.\n"
+        },
+        "scope_info_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Configure Prometheus Exporter to produce metrics with scope labels.\nIf omitted or null, true is used.\n"
+        },
+        "target_info_enabled/development": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Configure Prometheus Exporter to produce metrics with a target info metric for the resource.\nIf omitted or null, true is used.\n"
+        },
+        "resource_constant_labels": {
+          "$ref": "#/$defs/IncludeExclude",
+          "description": "Configure Prometheus Exporter to add resource attributes as metrics attributes, where the resource attribute keys match the patterns.\nIf omitted, no resource attributes are added.\n"
+        },
+        "translation_strategy": {
+          "$ref": "#/$defs/ExperimentalPrometheusTranslationStrategy",
+          "description": "Configure how metric names are translated to Prometheus metric names.\nValues include:\n* no_translation/development: Special character escaping is disabled. Type and unit suffixes are disabled. Metric names are unaltered.\n* no_utf8_escaping_with_suffixes/development: Special character escaping is disabled. Type and unit suffixes are enabled.\n* underscore_escaping_with_suffixes: Special character escaping is enabled. Type and unit suffixes are enabled.\n* underscore_escaping_without_suffixes/development: Special character escaping is enabled. Type and unit suffixes are disabled. This represents classic Prometheus metric name compatibility.\nIf omitted, underscore_escaping_with_suffixes is used.\n"
+        }
+      }
+    },
     "Propagator": {
       "type": "object",
       "additionalProperties": false,
@@ -2172,8 +2172,8 @@
       "minProperties": 1,
       "maxProperties": 1,
       "properties": {
-        "prometheus/development": {
-          "$ref": "#/$defs/ExperimentalPrometheusMetricExporter",
+        "prometheus": {
+          "$ref": "#/$defs/PrometheusMetricExporter",
           "description": "Configure exporter to be prometheus.\nIf omitted, ignore.\n"
         }
       }

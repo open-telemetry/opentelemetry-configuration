@@ -156,6 +156,9 @@ typeSupportStatuses:
   - type: PeriodicMetricReader
     status: supported
     propertyOverrides: []
+  - type: PrometheusMetricExporter
+    status: unknown
+    propertyOverrides: []
   - type: Propagator
     status: supported
     propertyOverrides: []
@@ -328,9 +331,6 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: ExperimentalProcessResourceDetector
     status: supported
-    propertyOverrides: []
-  - type: ExperimentalPrometheusMetricExporter
-    status: ignored
     propertyOverrides: []
   - type: ExperimentalPrometheusTranslationStrategy
     status: ignored

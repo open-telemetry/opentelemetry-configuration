@@ -178,6 +178,9 @@ typeSupportStatuses:
         status: not_implemented
       - property: producers
         status: not_implemented
+  - type: PrometheusMetricExporter
+    status: unknown
+    propertyOverrides: []
   - type: Propagator
     status: supported
     propertyOverrides: []
@@ -377,11 +380,6 @@ typeSupportStatuses:
   - type: ExperimentalProcessResourceDetector
     status: supported
     propertyOverrides: []
-  - type: ExperimentalPrometheusMetricExporter
-    status: supported
-    propertyOverrides:
-      - property: translation_strategy
-        status: not_implemented
   - type: ExperimentalPrometheusTranslationStrategy
     status: not_implemented
     enumOverrides: []

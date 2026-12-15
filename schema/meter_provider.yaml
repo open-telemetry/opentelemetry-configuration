@@ -220,8 +220,8 @@ $defs:
     minProperties: 1
     maxProperties: 1
     properties:
-      prometheus/development:
-        $ref: "#/$defs/ExperimentalPrometheusMetricExporter"
+      prometheus:
+        $ref: "#/$defs/PrometheusMetricExporter"
         description: |
           Configure exporter to be prometheus.
         defaultBehavior: ignore
@@ -260,7 +260,7 @@ $defs:
       https://github.com/open-telemetry/opentelemetry-specification/pull/5138.
       See also the
       [OpenCensus sunset announcement](https://opentelemetry.io/blog/2023/sunsetting-opencensus/).
-  ExperimentalPrometheusMetricExporter:
+  PrometheusMetricExporter:
     type:
       - object
       - "null"
