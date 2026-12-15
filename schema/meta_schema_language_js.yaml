@@ -166,6 +166,9 @@ typeSupportStatuses:
     propertyOverrides:
       - property: max_export_batch_size
         status: not_implemented
+  - type: PrometheusMetricExporter
+    status: unknown
+    propertyOverrides: []
   - type: Propagator
     status: supported
     propertyOverrides: []
@@ -338,9 +341,6 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: ExperimentalProcessResourceDetector
     status: supported
-    propertyOverrides: []
-  - type: ExperimentalPrometheusMetricExporter
-    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalPrometheusTranslationStrategy
     status: not_implemented
