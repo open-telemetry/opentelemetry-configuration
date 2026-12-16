@@ -242,6 +242,9 @@ typeSupportStatuses:
   - type: ViewStream
     status: supported
     propertyOverrides: []
+  - type: ExperimentalBasicProxyAuthentication
+    status: unknown
+    propertyOverrides: []
   - type: ExperimentalCodeInstrumentation
     status: not_applicable
     propertyOverrides: []
@@ -354,6 +357,9 @@ typeSupportStatuses:
       - enumValue: underscore_escaping_without_suffixes/development
         status: supported
   - type: ExperimentalProxy
+    status: unknown
+    propertyOverrides: []
+  - type: ExperimentalProxyAuthentication
     status: unknown
     propertyOverrides: []
   - type: ExperimentalResourceDetection

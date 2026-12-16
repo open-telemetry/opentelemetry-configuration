@@ -9,5 +9,7 @@ tracer_provider:
             endpoint: https://otlp.example.com:4318/v1/traces
             proxy/development:
               url: http://proxy.internal.example.com:3128
-              username: ${PROXY_USER}
-              password: ${PROXY_PASSWORD}
+              authentication:
+                basic:
+                  username: ${PROXY_USER}
+                  password: ${PROXY_PASSWORD}

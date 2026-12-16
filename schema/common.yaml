@@ -303,28 +303,45 @@ $defs:
         description: |
           Configure the URL of the HTTP forward proxy, e.g. http://proxy.example.com:3128.
           The scheme must be http or https. Implementations may not support https (TLS between the exporter and the proxy).
-          Must not include userinfo; set credentials with .username and .password instead.
-      username:
-        type:
-          - string
-          - "null"
+          Must not include userinfo; set credentials with .authentication instead.
+      authentication:
+        $ref: "#/$defs/ExperimentalProxyAuthentication"
         description: |
-          Configure the username for Basic authentication to the proxy.
-        defaultBehavior: no proxy authentication is used
-      password:
-        type:
-          - string
-          - "null"
-        description: |
-          Configure the password for Basic authentication to the proxy.
+          Configure authentication to the proxy.
+          Credentials are supplied only to the proxy (e.g. via the Proxy-Authorization header), never to the destination server.
         defaultBehavior: no proxy authentication is used
     required:
       - url
-    dependentRequired:
+  ExperimentalProxyAuthentication:
+    type: object
+    additionalProperties:
+      type:
+        - object
+        - "null"
+    minProperties: 1
+    maxProperties: 1
+    properties:
+      basic:
+        $ref: "#/$defs/ExperimentalBasicProxyAuthentication"
+        description: |
+          Configure proxy authentication to be HTTP Basic (RFC 7617).
+        defaultBehavior: ignore
+    isSdkExtensionPlugin: true
+  ExperimentalBasicProxyAuthentication:
+    type: object
+    additionalProperties: false
+    properties:
       username:
-        - password
+        type: string
+        description: |
+          Configure the username for Basic authentication to the proxy.
       password:
-        - username
+        type: string
+        description: |
+          Configure the password for Basic authentication to the proxy.
+    required:
+      - username
+      - password
   SeverityNumber:
     type:
       - string

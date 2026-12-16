@@ -285,6 +285,9 @@ typeSupportStatuses:
       - property: aggregation_cardinality_limit
         status: not_implemented
     notes: "`attribute_keys.excluded` is not implemented, only `attribute_keys.included` is supported."
+  - type: ExperimentalBasicProxyAuthentication
+    status: unknown
+    propertyOverrides: []
   - type: ExperimentalCodeInstrumentation
     status: unknown
     propertyOverrides: []
@@ -417,6 +420,9 @@ typeSupportStatuses:
     status: not_implemented
     enumOverrides: []
   - type: ExperimentalProxy
+    status: unknown
+    propertyOverrides: []
+  - type: ExperimentalProxyAuthentication
     status: unknown
     propertyOverrides: []
   - type: ExperimentalResourceDetection

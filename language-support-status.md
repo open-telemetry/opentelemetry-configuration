@@ -85,6 +85,7 @@ Latest supported file format: `1.0.0`
 | `View` | supported |  | * `selector`: supported<br>* `stream`: supported<br> |
 | `ViewSelector` | supported |  | * `instrument_name`: supported<br>* `instrument_type`: supported<br>* `meter_name`: supported<br>* `meter_schema_url`: supported<br>* `meter_version`: supported<br>* `unit`: supported<br> |
 | `ViewStream` | supported |  | * `aggregation`: supported<br>* `aggregation_cardinality_limit`: supported<br>* `attribute_keys`: supported<br>* `description`: supported<br>* `name`: supported<br> |
+| `ExperimentalBasicProxyAuthentication` | unknown |  | * `password`: unknown<br>* `username`: unknown<br> |
 | `ExperimentalCodeInstrumentation` | not_applicable |  | * `semconv`: not_applicable<br> |
 | `ExperimentalComposableAlwaysOffSampler` | supported |  |  |
 | `ExperimentalComposableAlwaysOnSampler` | supported |  |  |
@@ -120,7 +121,8 @@ Latest supported file format: `1.0.0`
 | `ExperimentalProcessResourceDetector` | supported |  |  |
 | `ExperimentalPrometheusMetricExporter` | supported |  | * `host`: supported<br>* `port`: supported<br>* `resource_constant_labels`: supported<br>* `scope_info_enabled`: supported<br>* `translation_strategy`: supported<br>* `target_info_enabled/development`: supported<br> |
 | `ExperimentalPrometheusTranslationStrategy` | supported |  | * `no_translation/development`: not_implemented<br>* `no_utf8_escaping_with_suffixes/development`: not_implemented<br>* `underscore_escaping_with_suffixes`: supported<br>* `underscore_escaping_without_suffixes/development`: supported<br> |
-| `ExperimentalProxy` | unknown |  | * `password`: unknown<br>* `url`: unknown<br>* `username`: unknown<br> |
+| `ExperimentalProxy` | unknown |  | * `authentication`: unknown<br>* `url`: unknown<br> |
+| `ExperimentalProxyAuthentication` | unknown |  | * `basic`: unknown<br> |
 | `ExperimentalResourceDetection` | supported |  | * `attributes`: supported<br>* `detectors`: supported<br> |
 | `ExperimentalResourceDetector` | supported |  | * `container`: supported<br>* `host`: supported<br>* `process`: supported<br>* `service`: supported<br> |
 | `ExperimentalRpcInstrumentation` | not_applicable |  | * `semconv`: not_applicable<br> |
@@ -209,6 +211,7 @@ Latest supported file format: `1.0.0`
 | `View` | unknown |  | * `selector`: unknown<br>* `stream`: unknown<br> |
 | `ViewSelector` | unknown |  | * `instrument_name`: unknown<br>* `instrument_type`: unknown<br>* `meter_name`: unknown<br>* `meter_schema_url`: unknown<br>* `meter_version`: unknown<br>* `unit`: unknown<br> |
 | `ViewStream` | unknown |  | * `aggregation`: unknown<br>* `aggregation_cardinality_limit`: unknown<br>* `attribute_keys`: unknown<br>* `description`: unknown<br>* `name`: unknown<br> |
+| `ExperimentalBasicProxyAuthentication` | unknown |  | * `password`: unknown<br>* `username`: unknown<br> |
 | `ExperimentalCodeInstrumentation` | not_implemented |  | * `semconv`: not_implemented<br> |
 | `ExperimentalComposableAlwaysOffSampler` | not_implemented |  |  |
 | `ExperimentalComposableAlwaysOnSampler` | not_implemented |  |  |
@@ -244,7 +247,8 @@ Latest supported file format: `1.0.0`
 | `ExperimentalProcessResourceDetector` | supported |  |  |
 | `ExperimentalPrometheusMetricExporter` | supported |  | * `host`: supported<br>* `port`: supported<br>* `resource_constant_labels`: supported<br>* `scope_info_enabled`: supported<br>* `translation_strategy`: supported<br>* `target_info_enabled/development`: supported<br> |
 | `ExperimentalPrometheusTranslationStrategy` | supported |  | * `no_translation/development`: supported<br>* `no_utf8_escaping_with_suffixes/development`: supported<br>* `underscore_escaping_with_suffixes`: supported<br>* `underscore_escaping_without_suffixes/development`: supported<br> |
-| `ExperimentalProxy` | unknown |  | * `password`: unknown<br>* `url`: unknown<br>* `username`: unknown<br> |
+| `ExperimentalProxy` | unknown |  | * `authentication`: unknown<br>* `url`: unknown<br> |
+| `ExperimentalProxyAuthentication` | unknown |  | * `basic`: unknown<br> |
 | `ExperimentalResourceDetection` | supported |  | * `attributes`: supported<br>* `detectors`: supported<br> |
 | `ExperimentalResourceDetector` | supported |  | * `container`: supported<br>* `host`: supported<br>* `process`: supported<br>* `service`: supported<br> |
 | `ExperimentalRpcInstrumentation` | not_implemented |  | * `semconv`: not_implemented<br> |
@@ -333,6 +337,7 @@ Latest supported file format: `1.0.0-rc.3`
 | `View` | supported |  | * `selector`: supported<br>* `stream`: supported<br> |
 | `ViewSelector` | supported |  | * `instrument_name`: supported<br>* `instrument_type`: supported<br>* `meter_name`: supported<br>* `meter_schema_url`: supported<br>* `meter_version`: supported<br>* `unit`: supported<br> |
 | `ViewStream` | supported |  | * `aggregation`: supported<br>* `aggregation_cardinality_limit`: supported<br>* `attribute_keys`: supported<br>* `description`: supported<br>* `name`: supported<br> |
+| `ExperimentalBasicProxyAuthentication` | unknown |  | * `password`: unknown<br>* `username`: unknown<br> |
 | `ExperimentalCodeInstrumentation` | unknown |  | * `semconv`: unknown<br> |
 | `ExperimentalComposableAlwaysOffSampler` | supported |  |  |
 | `ExperimentalComposableAlwaysOnSampler` | supported |  |  |
@@ -368,7 +373,8 @@ Latest supported file format: `1.0.0-rc.3`
 | `ExperimentalProcessResourceDetector` | supported |  |  |
 | `ExperimentalPrometheusMetricExporter` | supported |  | * `host`: supported<br>* `port`: supported<br>* `resource_constant_labels`: supported<br>* `scope_info_enabled`: supported<br>* `translation_strategy`: not_implemented<br>* `target_info_enabled/development`: supported<br> |
 | `ExperimentalPrometheusTranslationStrategy` | not_implemented |  | * `no_translation/development`: not_implemented<br>* `no_utf8_escaping_with_suffixes/development`: not_implemented<br>* `underscore_escaping_with_suffixes`: not_implemented<br>* `underscore_escaping_without_suffixes/development`: not_implemented<br> |
-| `ExperimentalProxy` | unknown |  | * `password`: unknown<br>* `url`: unknown<br>* `username`: unknown<br> |
+| `ExperimentalProxy` | unknown |  | * `authentication`: unknown<br>* `url`: unknown<br> |
+| `ExperimentalProxyAuthentication` | unknown |  | * `basic`: unknown<br> |
 | `ExperimentalResourceDetection` | supported |  | * `attributes`: supported<br>* `detectors`: supported<br> |
 | `ExperimentalResourceDetector` | supported |  | * `container`: supported<br>* `host`: supported<br>* `process`: supported<br>* `service`: supported<br> |
 | `ExperimentalRpcInstrumentation` | unknown |  | * `semconv`: unknown<br> |
@@ -457,6 +463,7 @@ Latest supported file format: `1.0.0-rc.3`
 | `View` | supported |  | * `selector`: supported<br>* `stream`: supported<br> |
 | `ViewSelector` | supported |  | * `instrument_name`: supported<br>* `instrument_type`: supported<br>* `meter_name`: supported<br>* `meter_schema_url`: supported<br>* `meter_version`: supported<br>* `unit`: supported<br> |
 | `ViewStream` | supported |  | * `aggregation`: supported<br>* `aggregation_cardinality_limit`: supported<br>* `attribute_keys`: supported<br>* `description`: supported<br>* `name`: supported<br> |
+| `ExperimentalBasicProxyAuthentication` | unknown |  | * `password`: unknown<br>* `username`: unknown<br> |
 | `ExperimentalCodeInstrumentation` | not_implemented |  | * `semconv`: not_implemented<br> |
 | `ExperimentalComposableAlwaysOffSampler` | not_implemented |  |  |
 | `ExperimentalComposableAlwaysOnSampler` | not_implemented |  |  |
@@ -492,7 +499,8 @@ Latest supported file format: `1.0.0-rc.3`
 | `ExperimentalProcessResourceDetector` | supported |  |  |
 | `ExperimentalPrometheusMetricExporter` | not_implemented |  | * `host`: not_implemented<br>* `port`: not_implemented<br>* `resource_constant_labels`: not_implemented<br>* `scope_info_enabled`: not_implemented<br>* `translation_strategy`: not_implemented<br>* `target_info_enabled/development`: not_implemented<br> |
 | `ExperimentalPrometheusTranslationStrategy` | not_implemented |  | * `no_translation/development`: not_implemented<br>* `no_utf8_escaping_with_suffixes/development`: not_implemented<br>* `underscore_escaping_with_suffixes`: not_implemented<br>* `underscore_escaping_without_suffixes/development`: not_implemented<br> |
-| `ExperimentalProxy` | unknown |  | * `password`: unknown<br>* `url`: unknown<br>* `username`: unknown<br> |
+| `ExperimentalProxy` | unknown |  | * `authentication`: unknown<br>* `url`: unknown<br> |
+| `ExperimentalProxyAuthentication` | unknown |  | * `basic`: unknown<br> |
 | `ExperimentalResourceDetection` | supported |  | * `attributes`: supported<br>* `detectors`: supported<br> |
 | `ExperimentalResourceDetector` | supported |  | * `container`: supported<br>* `host`: supported<br>* `process`: supported<br>* `service`: supported<br> |
 | `ExperimentalRpcInstrumentation` | not_implemented |  | * `semconv`: not_implemented<br> |
@@ -581,6 +589,7 @@ Latest supported file format: `1.0.0-rc.2`
 | `View` | supported |  | * `selector`: supported<br>* `stream`: supported<br> |
 | `ViewSelector` | supported |  | * `instrument_name`: supported<br>* `instrument_type`: supported<br>* `meter_name`: supported<br>* `meter_schema_url`: supported<br>* `meter_version`: supported<br>* `unit`: not_implemented<br> |
 | `ViewStream` | supported | `attribute_keys.excluded` is not implemented, only `attribute_keys.included` is supported. | * `aggregation`: ignored<br>* `aggregation_cardinality_limit`: not_implemented<br>* `attribute_keys`: supported<br>* `description`: supported<br>* `name`: supported<br> |
+| `ExperimentalBasicProxyAuthentication` | unknown |  | * `password`: unknown<br>* `username`: unknown<br> |
 | `ExperimentalCodeInstrumentation` | unknown |  | * `semconv`: unknown<br> |
 | `ExperimentalComposableAlwaysOffSampler` | not_implemented |  |  |
 | `ExperimentalComposableAlwaysOnSampler` | not_implemented |  |  |
@@ -616,7 +625,8 @@ Latest supported file format: `1.0.0-rc.2`
 | `ExperimentalProcessResourceDetector` | supported |  |  |
 | `ExperimentalPrometheusMetricExporter` | not_implemented |  | * `host`: not_implemented<br>* `port`: not_implemented<br>* `resource_constant_labels`: not_implemented<br>* `scope_info_enabled`: not_implemented<br>* `translation_strategy`: not_implemented<br>* `target_info_enabled/development`: not_implemented<br> |
 | `ExperimentalPrometheusTranslationStrategy` | not_implemented |  | * `no_translation/development`: not_implemented<br>* `no_utf8_escaping_with_suffixes/development`: not_implemented<br>* `underscore_escaping_with_suffixes`: not_implemented<br>* `underscore_escaping_without_suffixes/development`: not_implemented<br> |
-| `ExperimentalProxy` | unknown |  | * `password`: unknown<br>* `url`: unknown<br>* `username`: unknown<br> |
+| `ExperimentalProxy` | unknown |  | * `authentication`: unknown<br>* `url`: unknown<br> |
+| `ExperimentalProxyAuthentication` | unknown |  | * `basic`: unknown<br> |
 | `ExperimentalResourceDetection` | supported |  | * `attributes`: supported<br>* `detectors`: supported<br> |
 | `ExperimentalResourceDetector` | supported |  | * `container`: ignored<br>* `host`: supported<br>* `process`: supported<br>* `service`: supported<br> |
 | `ExperimentalRpcInstrumentation` | unknown |  | * `semconv`: unknown<br> |
@@ -705,6 +715,7 @@ Latest supported file format: `1.0.0`
 | `View` | supported |  | * `selector`: supported<br>* `stream`: supported<br> |
 | `ViewSelector` | supported |  | * `instrument_name`: supported<br>* `instrument_type`: supported<br>* `meter_name`: supported<br>* `meter_schema_url`: supported<br>* `meter_version`: supported<br>* `unit`: supported<br> |
 | `ViewStream` | supported |  | * `aggregation`: supported<br>* `aggregation_cardinality_limit`: supported<br>* `attribute_keys`: supported<br>* `description`: supported<br>* `name`: supported<br> |
+| `ExperimentalBasicProxyAuthentication` | unknown |  | * `password`: unknown<br>* `username`: unknown<br> |
 | `ExperimentalCodeInstrumentation` | ignored |  | * `semconv`: ignored<br> |
 | `ExperimentalComposableAlwaysOffSampler` | supported |  |  |
 | `ExperimentalComposableAlwaysOnSampler` | supported |  |  |
@@ -740,7 +751,8 @@ Latest supported file format: `1.0.0`
 | `ExperimentalProcessResourceDetector` | supported |  |  |
 | `ExperimentalPrometheusMetricExporter` | ignored |  | * `host`: ignored<br>* `port`: ignored<br>* `resource_constant_labels`: ignored<br>* `scope_info_enabled`: ignored<br>* `translation_strategy`: ignored<br>* `target_info_enabled/development`: ignored<br> |
 | `ExperimentalPrometheusTranslationStrategy` | ignored |  | * `no_translation/development`: ignored<br>* `no_utf8_escaping_with_suffixes/development`: ignored<br>* `underscore_escaping_with_suffixes`: ignored<br>* `underscore_escaping_without_suffixes/development`: ignored<br> |
-| `ExperimentalProxy` | unknown |  | * `password`: unknown<br>* `url`: unknown<br>* `username`: unknown<br> |
+| `ExperimentalProxy` | unknown |  | * `authentication`: unknown<br>* `url`: unknown<br> |
+| `ExperimentalProxyAuthentication` | unknown |  | * `basic`: unknown<br> |
 | `ExperimentalResourceDetection` | supported |  | * `attributes`: supported<br>* `detectors`: supported<br> |
 | `ExperimentalResourceDetector` | supported |  | * `container`: supported<br>* `host`: supported<br>* `process`: supported<br>* `service`: supported<br> |
 | `ExperimentalRpcInstrumentation` | ignored |  | * `semconv`: ignored<br> |
