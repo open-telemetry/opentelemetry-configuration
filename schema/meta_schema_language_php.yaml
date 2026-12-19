@@ -1,8 +1,10 @@
-latestSupportedFileFormat: 1.0.0-rc.2
+latestSupportedFileFormat: 1.0.0
 typeSupportStatuses:
   - type: Aggregation
-    status: ignored
-    propertyOverrides: []
+    status: supported
+    propertyOverrides:
+      - property: base2_exponential_bucket_histogram
+        status: not_implemented
   - type: AlwaysOffSampler
     status: supported
     propertyOverrides: []
@@ -10,7 +12,7 @@ typeSupportStatuses:
     status: supported
     propertyOverrides: []
   - type: AlwaysRecordSampler
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: AttributeLimits
     status: supported
@@ -19,11 +21,9 @@ typeSupportStatuses:
         status: not_implemented
   - type: AttributeNameValue
     status: supported
-    propertyOverrides:
-      - property: type
-        status: not_implemented
+    propertyOverrides: []
   - type: AttributeType
-    status: not_implemented
+    status: supported
     enumOverrides: []
   - type: B3MultiPropagator
     status: supported
@@ -37,6 +37,7 @@ typeSupportStatuses:
   - type: Base2ExponentialBucketHistogramAggregation
     status: not_implemented
     propertyOverrides: []
+    notes: Logs a warning and uses the metric reader's default aggregation.
   - type: BatchLogRecordProcessor
     status: supported
     propertyOverrides: []
@@ -56,37 +57,35 @@ typeSupportStatuses:
     propertyOverrides:
       - property: default_histogram_aggregation
         status: not_implemented
-      - property: temporality_preference
-        status: ignored
   - type: DefaultAggregation
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: Distribution
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: DropAggregation
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: ExemplarFilter
-    status: supported
+    status: not_implemented
     enumOverrides: []
   - type: ExplicitBucketHistogramAggregation
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: ExporterDefaultHistogramAggregation
-    status: ignored
+    status: not_implemented
     enumOverrides: []
   - type: ExporterTemporalityPreference
     status: supported
     enumOverrides: []
   - type: GrpcTls
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: HttpTls
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: IdGenerator
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: IncludeExclude
     status: supported
@@ -95,27 +94,29 @@ typeSupportStatuses:
     status: supported
     enumOverrides: []
   - type: LastValueAggregation
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: LoggerProvider
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: limits
+        status: not_implemented
   - type: LogRecordExporter
     status: supported
     propertyOverrides: []
   - type: LogRecordLimits
-    status: supported
-    propertyOverrides:
-      - property: attribute_value_depth_limit
-        status: not_implemented
+    status: not_implemented
+    propertyOverrides: []
   - type: LogRecordProcessor
     status: supported
     propertyOverrides:
       - property: event_to_span_event_bridge/development
-        status: unknown
+        status: not_implemented
   - type: MeterProvider
     status: supported
     propertyOverrides:
+      - property: exemplar_filter
+        status: not_implemented
       - property: view_matching_mode/development
         status: not_implemented
   - type: MetricProducer
@@ -134,11 +135,7 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: OpenTelemetryConfiguration
     status: supported
-    propertyOverrides:
-      - property: distribution
-        status: not_implemented
-      - property: log_level
-        status: not_implemented
+    propertyOverrides: []
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:
@@ -146,8 +143,6 @@ typeSupportStatuses:
         status: not_implemented
       - property: max_response_size
         status: not_implemented
-      - property: tls
-        status: ignored
   - type: OtlpGrpcMetricExporter
     status: supported
     propertyOverrides:
@@ -157,8 +152,6 @@ typeSupportStatuses:
         status: not_implemented
       - property: max_response_size
         status: not_implemented
-      - property: tls
-        status: ignored
   - type: OtlpHttpEncoding
     status: supported
     enumOverrides: []
@@ -169,8 +162,6 @@ typeSupportStatuses:
         status: not_implemented
       - property: max_response_size
         status: not_implemented
-      - property: tls
-        status: ignored
   - type: OtlpHttpMetricExporter
     status: supported
     propertyOverrides:
@@ -180,19 +171,21 @@ typeSupportStatuses:
         status: not_implemented
       - property: max_response_size
         status: not_implemented
-      - property: tls
-        status: ignored
   - type: ParentBasedSampler
     status: supported
     propertyOverrides: []
   - type: PeriodicMetricReader
     status: supported
     propertyOverrides:
+      - property: cardinality_limits
+        status: not_implemented
       - property: interval
         status: not_implemented
       - property: max_export_batch_size
         status: not_implemented
       - property: producers
+        status: not_implemented
+      - property: timeout
         status: not_implemented
   - type: Propagator
     status: supported
@@ -207,7 +200,7 @@ typeSupportStatuses:
     status: supported
     propertyOverrides: []
   - type: RandomIdGenerator
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: Resource
     status: supported
@@ -218,12 +211,8 @@ typeSupportStatuses:
     status: supported
     propertyOverrides:
       - property: always_record
-        status: unknown
-      - property: composite/development
         status: not_implemented
       - property: jaeger_remote/development
-        status: not_implemented
-      - property: probability/development
         status: not_implemented
   - type: SeverityNumber
     status: supported
@@ -238,7 +227,7 @@ typeSupportStatuses:
     status: supported
     propertyOverrides: []
   - type: SpanKind
-    status: not_implemented
+    status: supported
     enumOverrides: []
   - type: SpanLimits
     status: supported
@@ -249,7 +238,7 @@ typeSupportStatuses:
     status: supported
     propertyOverrides: []
   - type: SumAggregation
-    status: ignored
+    status: supported
     propertyOverrides: []
   - type: TextMapPropagator
     status: supported
@@ -262,70 +251,69 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: TracerProvider
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: id_generator
+        status: not_implemented
   - type: View
     status: supported
     propertyOverrides: []
   - type: ViewSelector
     status: supported
-    propertyOverrides:
-      - property: unit
-        status: not_implemented
+    propertyOverrides: []
   - type: ViewStream
     status: supported
     propertyOverrides:
-      - property: aggregation
-        status: ignored
       - property: aggregation_cardinality_limit
         status: not_implemented
       - property: enabled/development
         status: not_implemented
-    notes: "`attribute_keys.excluded` is not implemented, only `attribute_keys.included` is supported."
   - type: ExperimentalCodeInstrumentation
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalComposableAlwaysOffSampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableAlwaysOnSampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableParentThresholdSampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableProbabilitySampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableRuleBasedSampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableRuleBasedSamplerRule
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableRuleBasedSamplerRuleAttributePatterns
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableRuleBasedSamplerRuleAttributeValues
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalComposableSampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalContainerResourceDetector
     status: ignored
     propertyOverrides: []
   - type: ExperimentalDbInstrumentation
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalEventToSpanEventBridgeLogRecordProcessor
     status: not_implemented
     propertyOverrides: []
   - type: ExperimentalGenAiInstrumentation
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalGeneralInstrumentation
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: stability_opt_in_list
+        status: not_implemented
   - type: ExperimentalHostResourceDetector
     status: supported
     propertyOverrides: []
@@ -381,7 +369,7 @@ typeSupportStatuses:
     status: supported
     propertyOverrides: []
   - type: ExperimentalMessagingInstrumentation
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalMeterConfig
     status: supported
@@ -401,7 +389,7 @@ typeSupportStatuses:
       - property: default_histogram_aggregation
         status: not_implemented
   - type: ExperimentalProbabilitySampler
-    status: not_implemented
+    status: supported
     propertyOverrides: []
   - type: ExperimentalProcessResourceDetector
     status: supported
@@ -421,19 +409,19 @@ typeSupportStatuses:
       - property: container
         status: ignored
   - type: ExperimentalRpcInstrumentation
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalSanitization
-    status: unknown
+    status: supported
     propertyOverrides: []
   - type: ExperimentalSemconvConfig
-    status: unknown
+    status: not_implemented
     propertyOverrides: []
   - type: ExperimentalServiceResourceDetector
     status: supported
     propertyOverrides: []
   - type: ExperimentalSpanParent
-    status: not_implemented
+    status: supported
     enumOverrides: []
   - type: ExperimentalTracerConfig
     status: supported
@@ -445,7 +433,7 @@ typeSupportStatuses:
     status: supported
     propertyOverrides: []
   - type: ExperimentalUrlSanitization
-    status: unknown
+    status: supported
     propertyOverrides: []
   - type: ExperimentalViewMatchingMode
     status: not_implemented
