@@ -102,7 +102,7 @@ typeSupportStatuses:
   - type: MeterProvider
     status: supported
     propertyOverrides:
-      - property: view_matching_mode/development
+      - property: view_matching_mode
         status: not_implemented
   - type: MetricProducer
     status: ignored
@@ -118,7 +118,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: OpenTelemetryConfiguration
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: stability
+        status: not_implemented
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:
@@ -204,6 +206,9 @@ typeSupportStatuses:
   - type: SpanProcessor
     status: supported
     propertyOverrides: []
+  - type: Stability
+    status: unknown
+    enumOverrides: []
   - type: SumAggregation
     status: supported
     propertyOverrides: []
@@ -228,7 +233,7 @@ typeSupportStatuses:
   - type: ViewStream
     status: supported
     propertyOverrides:
-      - property: enabled/development
+      - property: enabled
         status: not_implemented
   - type: ExperimentalCodeInstrumentation
     status: ignored

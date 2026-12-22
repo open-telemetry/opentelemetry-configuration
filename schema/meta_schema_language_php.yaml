@@ -110,14 +110,14 @@ typeSupportStatuses:
   - type: LogRecordProcessor
     status: supported
     propertyOverrides:
-      - property: event_to_span_event_bridge/development
+      - property: event_to_span_event_bridge
         status: not_implemented
   - type: MeterProvider
     status: supported
     propertyOverrides:
       - property: exemplar_filter
         status: not_implemented
-      - property: view_matching_mode/development
+      - property: view_matching_mode
         status: not_implemented
   - type: MetricProducer
     status: not_implemented
@@ -135,7 +135,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: OpenTelemetryConfiguration
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: stability
+        status: not_implemented
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:
@@ -212,7 +214,7 @@ typeSupportStatuses:
     propertyOverrides:
       - property: always_record
         status: not_implemented
-      - property: jaeger_remote/development
+      - property: jaeger_remote
         status: not_implemented
   - type: SeverityNumber
     status: supported
@@ -237,6 +239,9 @@ typeSupportStatuses:
   - type: SpanProcessor
     status: supported
     propertyOverrides: []
+  - type: Stability
+    status: unknown
+    enumOverrides: []
   - type: SumAggregation
     status: supported
     propertyOverrides: []
@@ -265,7 +270,7 @@ typeSupportStatuses:
     propertyOverrides:
       - property: aggregation_cardinality_limit
         status: not_implemented
-      - property: enabled/development
+      - property: enabled
         status: not_implemented
   - type: ExperimentalCodeInstrumentation
     status: not_implemented

@@ -13,9 +13,10 @@ properties:
     $ref: common.yaml#/$defs/IncludeExclude
     description: |
       Configure resource attribute filtering.
-      Applies after all resource attributes are combined, including .resource.attributes, .resource.attributes_list, .resource.detection/development, and attributes provided by the SDK by default.
+      Applies after all resource attributes are combined, including .resource.attributes, .resource.attributes_list, .resource.detection, and attributes provided by the SDK by default.
     defaultBehavior: all attribute keys are retained
-  detection/development:
+  detection:
+    stability: development
     $ref: "#/$defs/ExperimentalResourceDetection"
     description: |
       Configure resource detection.
@@ -97,6 +98,7 @@ $defs:
       string: String attribute value.
       string_array: String array attribute value.
   ExperimentalResourceDetection:
+    stability: development
     type: object
     additionalProperties: false
     properties:
@@ -110,6 +112,7 @@ $defs:
           Resource detector names are dependent on the SDK language ecosystem. Please consult documentation for each respective language. SDKs may not recognize all detector names. Unrecognized names are ignored with a warning rather than failing SDK construction.
         defaultBehavior: no resource detectors are enabled
   ExperimentalResourceDetector:
+    stability: development
     type: object
     additionalProperties:
       type:
@@ -140,21 +143,25 @@ $defs:
         defaultBehavior: ignore
     isSdkExtensionPlugin: true
   ExperimentalContainerResourceDetector:
+    stability: development
     type:
       - object
       - "null"
     additionalProperties: false
   ExperimentalHostResourceDetector:
+    stability: development
     type:
       - object
       - "null"
     additionalProperties: false
   ExperimentalProcessResourceDetector:
+    stability: development
     type:
       - object
       - "null"
     additionalProperties: false
   ExperimentalServiceResourceDetector:
+    stability: development
     type:
       - object
       - "null"
