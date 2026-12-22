@@ -133,6 +133,8 @@ typeSupportStatuses:
     propertyOverrides:
       - property: log_level
         status: not_implemented
+      - property: stability
+        status: not_implemented
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:

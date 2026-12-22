@@ -126,7 +126,9 @@ typeSupportStatuses:
     propertyOverrides: []
   - type: OpenTelemetryConfiguration
     status: supported
-    propertyOverrides: []
+    propertyOverrides:
+      - property: stability
+        status: not_implemented
   - type: OtlpGrpcExporter
     status: supported
     propertyOverrides:
