@@ -40,7 +40,7 @@ Stable types provide the following guarantees. All types except those excluded i
     * [minimum, exclusiveMinimum, maximum, exclusiveMaximum](https://json-schema.org/understanding-json-schema/reference/numeric#range): `minimum`, `exclusiveMinimum` will not increase; `maximum`, `exclusiveMaximum` will not decrease.
     * [patternProperties](https://json-schema.org/understanding-json-schema/reference/object#patternProperties): will not expand scope to restrict additional properties.
     * [additionalProperties](https://json-schema.org/understanding-json-schema/reference/object#additionalproperties): will not go from `true` to `false`.
-    * [propertyNames](https://json-schema.org/understanding-json-schema/reference/object#propertyNames): will not become stricter.
+    * [propertyNames](https://json-schema.org/understanding-json-schema/reference/object#propertyNames): will not become stricter, except that the stable schema may add a built-in component under development to the names it rejects at an [extension point](#extension-points).
     * [minProperties, maxProperties](https://json-schema.org/understanding-json-schema/reference/object#size): `minProperties` will not increase, `maxProperties` will not decrease.
     * [required](https://json-schema.org/understanding-json-schema/reference/object#required): will not add additional entries.
     * [contains, minContains, maxContains](https://json-schema.org/understanding-json-schema/reference/array#contains): will not become stricter. `minContains` will not increase; `maxContains` will not decrease.
