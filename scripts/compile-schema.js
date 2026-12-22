@@ -128,7 +128,12 @@ function legacyReachableTypes(sourceTypes) {
             continue;
         }
         reached.add(type);
-        collectRefs(target.schema, pending);
+        const {properties, ...rest} = target.schema;
+        collectRefs(rest, pending);
+        target.properties
+            .filter(property => !property.isDevelopment
+                || legacyAliasPropertySet.has(`${target.type}.${property.property}`))
+            .forEach(property => collectRefs(property.schema, pending));
     }
 
     return [...reached].map(type => byName.get(type));
