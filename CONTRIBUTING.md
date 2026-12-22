@@ -73,7 +73,7 @@ The stability of a node is metadata about that node, so it is recorded beside th
 
 Both are stripped from `opentelemetry_configuration.json` when the schema is compiled, and both are kept in `opentelemetry_configuration_development.json`, so that a reader of the development schema can still tell which parts are under development. `enumDescriptions` and `defaultBehavior` are stripped from both. Omitting the annotations means stable.
 
-`make compile-schema` produces two schemas from this one source. `opentelemetry_configuration.json` holds nothing under development. `opentelemetry_configuration_development.json` holds everything and keeps the annotations. A config file selects one with its `stability` property, and a file that omits it is read with the stable schema.
+`make compile-schema` produces two schemas from this one source. `opentelemetry_configuration.json` holds nothing under development, except the deprecated `<name>/development` aliases listed in `scripts/util.js`. `opentelemetry_configuration_development.json` holds everything and keeps the annotations. A config file selects one with its `stability` property, and a file that omits it is read with the stable schema.
 
 An [extension point](https://github.com/open-telemetry/opentelemetry-configuration/blob/main/VERSIONING.md#extension-points) accepts any property name so that an SDK plugin can be configured. The stable schema still rejects every component it knows to be under development, because `make compile-schema` emits a `propertyNames` constraint listing those names. Any other name is accepted, so a plugin the schema has never heard of is accepted there whatever its stability.
 
@@ -413,16 +413,18 @@ It also allows us to maintain metadata that does not fit neatly into the JSON sc
 * `defaultBehavior` (string): Describes the behavior when a property is omitted. If `nullBehavior` is not set, `defaultBehavior` also describes the behavior when a property is null. `defaultBehavior` is required for all non-required properties.
 * `nullBehavior` (string): Describes the behavior when a property is `null`. This can optionally be set on non-required properties to differentiate behavior when a property is present but `null`, vs. omitted entirely. `nullBehavior` is required for all required properties that are nullable.
 * `enumDescriptions` (map<string, string>): Contains descriptions for each value of an `enum` type. `enumDescriptions` must be present on all `enum` types, and each enum value must have a corresponding entry.
+* `stability` (string): Set to `development` on a property or type that is under development. See [stability](#stability).
+* `enumStability` (map<string, string>): Maps a value of an `enum` type to `development` when that value is under development. See [stability](#stability).
 
-JSON schema source files are compiled into a single JSON schema output file at [opentelemetry-configuration.schema.json](opentelemetry_configuration.json) using:
+JSON schema source files are compiled into two JSON schema output files, [opentelemetry_configuration.json](opentelemetry_configuration.json) and [opentelemetry_configuration_development.json](opentelemetry_configuration_development.json), using:
 
 ```shell
 make compile-schema
 ```
 
-Having a single output file simplifies integration with tooling, as there eliminates the need to resolve external `$ref`s.
+Each output file is self contained, so tooling does not have to resolve external `$ref`s.
 
-The output file has property `description` fields which are enriched with additional information from the JSON schema which can be leveraged by code generation tooling for improved documentation.
+Each output file has property `description` fields which are enriched with additional information from the JSON schema which can be leveraged by code generation tooling for improved documentation.
 
 The `compile-schema` target performs [schema validation](#schema-validation), failing with descriptive error messages if violations are found. 
 
@@ -436,6 +438,7 @@ Before compiling the schema, the `compile-schema` target performs a variety of v
 * Validate [property names and enum values](#property-name-and-enum-value-character-set) and [type names](#type-name-case) are valid identifiers.
 * Validate all enum types have a `enumDescription` (see above) and all enum values have a corresponding entry.
 * Validate all types labeled `isSdkExtensionPlugin: true` are modeled consistently.
+* Validate every `stability` annotation is `stable` or `development`, and every `enumStability` entry names a value of its `enum` type.
 * Validate there are [no subschemas](#schemas-and-subschemas) (i.e. all types are defined at the top level of in `$defs`).
 * Validate `defaultBehavior` and `nullBehavior` are used correctly:
   * All non-required properties must have a `defaultBehavior`.
