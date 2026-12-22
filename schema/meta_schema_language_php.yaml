@@ -268,7 +268,7 @@ typeSupportStatuses:
     propertyOverrides:
       - property: aggregation_cardinality_limit
         status: not_implemented
-      - property: enabled/development
+      - property: enabled
         status: not_implemented
   - type: ExperimentalCodeInstrumentation
     status: not_implemented

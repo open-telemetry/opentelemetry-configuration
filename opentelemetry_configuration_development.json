@@ -1261,10 +1261,6 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "attributes": {
-          "$ref": "#/$defs/IncludeExclude",
-          "description": "Configure attributes provided by resource detectors.\nIf omitted, all attributes from resource detectors are added.\n"
-        },
         "detectors": {
           "type": "array",
           "minItems": 1,
@@ -1600,7 +1596,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Configure list of value patterns to include.\nMatching is case-sensitive. Values are evaluated to match as follows:\n * If the value exactly matches.\n * If the value matches the wildcard pattern, where '?' matches any single character and '*' matches any number of characters including none.\nIf omitted, all values are included.\n"
+          "description": "Configure list of value patterns to include.\nMatching is case-sensitive. Values are evaluated to match as follows:\n * If the value exactly matches.\n * If the value matches the wildcard pattern, where '?' matches any single character and '*' matches any number of characters including none.\nIf omitted, all values are included if .excluded is specified, otherwise the parent property's default behavior applies.\n"
         },
         "excluded": {
           "type": "array",
@@ -1608,7 +1604,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Configure list of value patterns to exclude. Applies after .included (i.e. excluded has higher priority than included).\nMatching is case-sensitive. Values are evaluated to match as follows:\n * If the value exactly matches.\n * If the value matches the wildcard pattern, where '?' matches any single character and '*' matches any number of characters including none.\nIf omitted, .included attributes are included.\n"
+          "description": "Configure list of value patterns to exclude. Applies after .included (i.e. excluded has higher priority than included).\nMatching is case-sensitive. Values are evaluated to match as follows:\n * If the value exactly matches.\n * If the value matches the wildcard pattern, where '?' matches any single character and '*' matches any number of characters including none.\nIf omitted, .included values are included if .included is specified, otherwise the parent property's default behavior applies.\n"
         }
       }
     },
@@ -2380,6 +2376,10 @@
           },
           "description": "Configure resource attributes. Entries have higher priority than entries from .resource.attributes_list.\nIf omitted, no resource attributes are added.\n"
         },
+        "attribute_filter": {
+          "$ref": "#/$defs/IncludeExclude",
+          "description": "Configure resource attribute filtering.\nApplies after all resource attributes are combined, including .resource.attributes, .resource.attributes_list, .resource.detection, and attributes provided by the SDK by default.\nIf omitted, all attribute keys are retained.\n"
+        },
         "detection": {
           "stability": "development",
           "$ref": "#/$defs/ExperimentalResourceDetection",
@@ -2870,6 +2870,23 @@
         "attribute_keys": {
           "$ref": "#/$defs/IncludeExclude",
           "description": "Configure attribute keys retained in the resulting stream(s).\nIf omitted, all attribute keys are retained.\n"
+        },
+        "enabled": {
+          "stability": "development",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Configure whether the resulting stream(s) are enabled or not.\nIf true, the resulting stream(s) are enabled even for OptIn instruments (as if the instrument's OptIn advisory parameter were false).\nIf false, Drop Aggregation is used regardless of .aggregation.\nIf omitted or null, the instrument's OptIn advisory parameter determines whether the resulting stream(s) are enabled.\n"
+        },
+        "enabled/development": {
+          "stability": "development",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Configure whether the resulting stream(s) are enabled or not.\nIf true, the resulting stream(s) are enabled even for OptIn instruments (as if the instrument's OptIn advisory parameter were false).\nIf false, Drop Aggregation is used regardless of .aggregation.\nIf omitted or null, the instrument's OptIn advisory parameter determines whether the resulting stream(s) are enabled.\nDeprecated: renamed to `enabled`.\n",
+          "deprecated": true
         }
       }
     }

@@ -1398,6 +1398,10 @@
           },
           "description": "Configure resource attributes. Entries have higher priority than entries from .resource.attributes_list.\nIf omitted, no resource attributes are added.\n"
         },
+        "attribute_filter": {
+          "$ref": "#/$defs/IncludeExclude",
+          "description": "Configure resource attribute filtering.\nApplies after all resource attributes are combined, including .resource.attributes, .resource.attributes_list, .resource.detection, and attributes provided by the SDK by default.\nIf omitted, all attribute keys are retained.\n"
+        },
         "schema_url": {
           "type": [
             "string",
@@ -1860,11 +1864,8 @@
           "description": "Configure attribute keys retained in the resulting stream(s).\nIf omitted, all attribute keys are retained.\n"
         },
         "enabled/development": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Configure whether the resulting stream(s) are enabled or not.\nIf true, the resulting stream(s) are enabled even for OptIn instruments (as if the instrument's OptIn advisory parameter were false).\nIf false, Drop Aggregation is used regardless of .aggregation.\nIf omitted or null, the instrument's OptIn advisory parameter determines whether the resulting stream(s) are enabled.\n"
+          "description": "Configure whether the resulting stream(s) are enabled or not.\nIf true, the resulting stream(s) are enabled even for OptIn instruments (as if the instrument's OptIn advisory parameter were false).\nIf false, Drop Aggregation is used regardless of .aggregation.\nIf omitted or null, the instrument's OptIn advisory parameter determines whether the resulting stream(s) are enabled.\nDeprecated: renamed to `enabled`.\n",
+          "deprecated": true
         }
       }
     }
