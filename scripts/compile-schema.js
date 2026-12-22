@@ -148,6 +148,7 @@ function prepareLegacySchemaForOutput(sourceSchemaType, sourceTypes) {
     replaceCrossFileRefs(schema);
     enrichDescriptions(sourceSchemaType, schema, sourceTypes, true);
     addLegacyAliases(sourceSchemaType, schema);
+    removeDevelopmentNodes(sourceSchemaType, schema);
     schema['deprecated'] = true;
 
     return schema;
