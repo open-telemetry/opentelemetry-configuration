@@ -80,7 +80,7 @@ A name is therefore an identifier and nothing else, and a property keeps the sam
 
 Two schemas are compiled from that one source:
 
-* `opentelemetry_configuration.json` holds nothing that is under development.
+* `opentelemetry_configuration.json` holds nothing that is under development, except a deprecated `<name>/development` alias for each property and enum value listed in `scripts/util.js`. For the time being these aliases keep config files written for 1.0 to 1.2 working, and each one is dropped when its property or value becomes stable.
 * `opentelemetry_configuration_development.json` holds everything, and keeps the annotations so that a reader of the schema can still tell which parts are under development.
 
 A config file selects one with the `stability` property. A file that omits it, which is every file written so far, is read with the stable schema and may use stable properties only. A file that declares `stability: development` is read with the development schema and may also use properties that are under development. Declaring it is the only way to reach them, so nobody adopts an unstable property without saying so.
