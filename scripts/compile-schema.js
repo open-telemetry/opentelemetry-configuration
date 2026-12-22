@@ -192,7 +192,7 @@ function removeDevelopmentNodes(sourceSchemaType, schema) {
     }
 
     if (sourceSchemaType.isEnumType()) {
-        schema['enum'] = sourceSchemaType.enumValues.filter(enumValue => !sourceSchemaType.isDevelopmentEnumValue(enumValue));
+        schema['enum'] = schema['enum'].filter(enumValue => !sourceSchemaType.isDevelopmentEnumValue(enumValue));
     }
 }
 
