@@ -23,7 +23,7 @@ validate-examples: compile-schema
 	@for f in $(EXAMPLE_FILES); do \
 	    npx envsub ./examples/$$f ./out/$$f || exit 1; \
 		schema=./opentelemetry_configuration.json; strict=; \
-		if grep -q '^stability: *development' ./out/$$f; then \
+		if node -e 'process.exit(require("yaml").parse(require("fs").readFileSync(process.argv[1], "utf8"))?.stability === "development" ? 0 : 1)' ./out/$$f; then \
 			schema=./opentelemetry_configuration_development.json; strict=--strict=false; \
 		fi; \
 		npx --no ajv-cli validate --spec=draft2020 $$strict --allow-matching-properties --errors=text -s $$schema -d ./out/$$f \
