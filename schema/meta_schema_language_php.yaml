@@ -110,14 +110,14 @@ typeSupportStatuses:
   - type: LogRecordProcessor
     status: supported
     propertyOverrides:
-      - property: event_to_span_event_bridge/development
+      - property: event_to_span_event_bridge
         status: not_implemented
   - type: MeterProvider
     status: supported
     propertyOverrides:
       - property: exemplar_filter
         status: not_implemented
-      - property: view_matching_mode/development
+      - property: view_matching_mode
         status: not_implemented
   - type: MetricProducer
     status: not_implemented
@@ -212,7 +212,7 @@ typeSupportStatuses:
     propertyOverrides:
       - property: always_record
         status: not_implemented
-      - property: jaeger_remote/development
+      - property: jaeger_remote
         status: not_implemented
   - type: SeverityNumber
     status: supported
