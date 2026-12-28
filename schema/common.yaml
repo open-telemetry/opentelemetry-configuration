@@ -62,8 +62,9 @@ $defs:
         $ref: "#/$defs/ExperimentalProxy"
         description: |
           Configure an HTTP forward proxy through which the exporter sends all requests.
+          When set, takes precedence over ambient proxy settings (e.g. HTTP_PROXY, HTTPS_PROXY, NO_PROXY environment variables, platform or language runtime proxy settings).
           See https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/exporter.md#proxy for details.
-        defaultBehavior: no proxy is used, and ambient proxy settings (e.g. HTTP_PROXY, HTTPS_PROXY, NO_PROXY environment variables, platform or language runtime proxy settings) are ignored
+        defaultBehavior: no proxy is configured by the exporter; the exporter may continue to use a proxy configured by ambient proxy settings
       headers:
         type: array
         minItems: 1
@@ -153,8 +154,9 @@ $defs:
         $ref: "#/$defs/ExperimentalProxy"
         description: |
           Configure an HTTP forward proxy through which the exporter sends all requests.
+          When set, takes precedence over ambient proxy settings (e.g. HTTP_PROXY, HTTPS_PROXY, NO_PROXY environment variables, platform or language runtime proxy settings).
           See https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/exporter.md#proxy for details.
-        defaultBehavior: no proxy is used, and ambient proxy settings (e.g. HTTP_PROXY, HTTPS_PROXY, NO_PROXY environment variables, platform or language runtime proxy settings) are ignored
+        defaultBehavior: no proxy is configured by the exporter; the exporter may continue to use a proxy configured by ambient proxy settings
       headers:
         type: array
         minItems: 1
@@ -309,7 +311,7 @@ $defs:
         description: |
           Configure authentication to the proxy.
           Credentials are supplied only to the proxy (e.g. via the Proxy-Authorization header), never to the destination server.
-        defaultBehavior: no proxy authentication is used
+        defaultBehavior: no credentials are supplied to the proxy
     required:
       - url
   ExperimentalProxyAuthentication:
