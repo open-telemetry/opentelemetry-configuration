@@ -2,8 +2,6 @@
 
 This document describes the versioning policy for this repository.
 
-**NOTICE**: The versioning policy is applicable after this repository publishes a stable release (1.0.0). Currently, this repository is experimental and makes no stability guarantees.
-
 This repository strictly follows [Semantic Versioning 2.0.0](https://semver.org/). This means that all releases have a version following the format `MAJOR.MINOR.PATCH`.
 
 Versioning policy consists of the following sections:
@@ -27,7 +25,7 @@ The following guarantees apply to `MINOR` version changes. There are no guarante
 
 A type is the JSON schema analog to a [protobuf message](https://protobuf.dev/programming-guides/proto3/#simple). Types have a [type](https://json-schema.org/understanding-json-schema/reference/type) of `object`, and use various keywords to describe their properties and conditions which constitute valid data.
 
-Stable types provide the following guarantees. All types except those excluded in [applicability](#applicability) are considered stable after a 1.0.0 release.
+Stable types provide the following guarantees. All types except those excluded in [applicability](#applicability) are considered stable.
 
 * Type property names will not change.
 * The `type` of properties will not change, except the allowed addition of `null`.
@@ -64,7 +62,7 @@ The following additive changes are allowed:
 * Modifying [`enumDescriptions`](CONTRIBUTING.md#json-schema-source-and-output), as long as the updated semantics do not break users. **[1]**
 * Adding, removing, or modifying `deprecated` [annotation][].
 
-**[1]**: `desciption`, `defaultBehavior`, `nullBehavior`, and `enumDescriptions` each play in describing property semantics, important for both users and language implementation maintainers. These fields are written in plain english, and therefore it's not possible to have a rigid policy around what changes are allowed. Instead, we follow the principle: don't break users. What constitutes a breaking change will be decided on a case-by-case basis and is left to the judgment of project maintainers.
+**[1]**: `description`, `defaultBehavior`, `nullBehavior`, and `enumDescriptions` each play in describing property semantics, important for both users and language implementation maintainers. These fields are written in plain english, and therefore it's not possible to have a rigid policy around what changes are allowed. Instead, we follow the principle: don't break users. What constitutes a breaking change will be decided on a case-by-case basis and is left to the judgment of project maintainers.
 
 ## Applicability
 
@@ -94,3 +92,5 @@ Given the [guarantees and allowed changes](#guarantees-and-allowed-changes), imp
     * The `file_format` `MINOR` version is less than or equal to the implementation `MINOR` version: This is ideal, with versions maximally aligned. Despite this, an implementation might not support every property and type of its target version.
     * The `file_format` `MINOR` version is greater than the implementation `MINOR` version: The implementation should detect and emit a warning since there may be configuration features the user specifies that the implementation does not understand. However, this is acceptable in many cases, and not terribly different from the ideal path where an implementation also might not support every configuration feature.
 * The `file_format` `MAJOR` version does not align with the implementation `MAJOR` version. The implementation should produce an error, since there may be breaking changes in the properties and semantics on how they are interpreted. Implementations may choose to temporarily support multiple major version to accommodate transitioning users.
+
+[annotation]: https://json-schema.org/understanding-json-schema/reference/annotations

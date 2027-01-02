@@ -559,7 +559,7 @@ A PR is ready to merge when:
 
 * It has at least 1 approval from [codeowners](.github/CODEOWNERS) (TODO: bump to 2 when we have more codeowners)
 * There is no `request changes` from the [codeowners](.github/CODEOWNERS)
-* If a change to the schema, at least one [example](examples/) is updated to illustrate change
+* If a change to the schema, at least one [snippet](#snippets) is added or updated to illustrate the change. Update [examples](examples/) only when the change belongs in the curated starter templates.
 * All required status checks pass
 * Has been tagged with any applicable [labels](#labels)
 
